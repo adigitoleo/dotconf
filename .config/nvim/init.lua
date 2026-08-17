@@ -460,12 +460,13 @@ local function pkconf_lsp()
 
     -- Requires pip install python-lsp-server (NOT python-language-server!).
     if is_executable('pylsp') then
-        lsp.pylsp.setup {
+        vim.lsp.config('pylsp', {
             settings = {
                 -- Requires pip install ruff and pip install python-lsp-ruff.
-                pylsp = { plugins = { ruff = { format = { "I" } } } }
+                pylsp = { plugins = { ruff = { format = { 'I' } } }
+                }
             }
-        }
+        })
     end
     -- https://github.com/latex-lsp/texlab
     if is_executable('texlab') then lsp.enable('texlab') end
