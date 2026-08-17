@@ -585,11 +585,7 @@ local function pkconf_zenmode() -- Distraction-free centered buffer.
     local zenmode = load("zen-mode")
     if zenmode ~= nil then
         zenmode.setup {
-            plugins = {
-                options = {
-                    laststatus = 3
-                }
-            },
+            plugins = { options = { laststatus = 3 }, alacritty = { enabled = true, font = "+4" } },
             on_open = function()
                 opt.textwidth = 0
                 opt.wrap = true
