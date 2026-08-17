@@ -677,27 +677,27 @@ require("pckr").add {
     -- Lua functions/plugin dev library.
     "nvim-lua/plenary.nvim",
     -- Replacement for :h netrw, directory viewer.
-    { "adigitoleo/carbon.nvim",              config = pkconf_carbon },
+    { "adigitoleo/carbon.nvim",               config = pkconf_carbon },
     -- A code minimap, like what cool Atom kids have.
-    { "echasnovski/mini.map",                config = pkconf_map },
+    { "echasnovski/mini.map",                 config = pkconf_map },
     -- Automatic delimiter pair insertion/deletion.
-    { "echasnovski/mini.pairs",              config = pkconf_use_defaults("mini.pairs") },
+    { "echasnovski/mini.pairs",               config = pkconf_use_defaults("mini.pairs") },
     -- Open files at the last viewed location (VimL).
-    { "farmergreg/vim-lastplace",            config = pkconf_lastplace },
+    { "farmergreg/vim-lastplace",             config = pkconf_lastplace },
     -- Track TODO/FIXME comments.
-    { "folke/todo-comments.nvim",            config = pkconf_todo },
+    { "folke/todo-comments.nvim",             config = pkconf_todo },
     -- Alternative to '/' for quick search/motions.
-    { "ggandor/leap.nvim",                   config = pkconf_leap },
+    { "https://codeberg.org/andyg/leap.nvim", config = pkconf_leap },
     -- Quoting/parenthesizing made simple.
-    { "kylechui/nvim-surround",              config = pkconf_surround },
+    { "kylechui/nvim-surround",               config = pkconf_surround },
     -- Git status in sign column and statusbar.
-    { "lewis6991/gitsigns.nvim",             config = pkconf_use_defaults("gitsigns") },
+    { "lewis6991/gitsigns.nvim",              config = pkconf_use_defaults("gitsigns") },
     -- Visual indentation guides.
-    { "lukas-reineke/indent-blankline.nvim", config = pkconf_use_defaults("ibl") },
+    { "lukas-reineke/indent-blankline.nvim",  config = pkconf_use_defaults("ibl") },
     -- Community configs for :h lsp.
-    { "neovim/nvim-lspconfig",               config = pkconf_lsp },
+    { "neovim/nvim-lspconfig",                config = pkconf_lsp },
     -- Distraction-free writing in centered buffer.
-    { "folke/zen-mode.nvim",                 config = pkconf_zenmode },
+    { "folke/zen-mode.nvim",                  config = pkconf_zenmode },
 
     -- Provides the basic fzf.vim file, not needed on Void Linux.
     { "junegunn/fzf", config = pkconf_fzf, cond = function(load_plugin)
