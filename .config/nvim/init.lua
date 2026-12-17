@@ -206,6 +206,7 @@ command("TabTerminal", function(opts) vim.cmd("tabnew|terminal " .. opts.args) e
 command("TitleCase", convert_case, { range = true, desc = "Change line/range to title case" })
 command("Vresize", [[exec 'vert resize' .. <q-args>]], { nargs = 1, desc = "Resize window vertically" })
 
+-- Filetype settings.
 vim.filetype.add({ extension = { tikzstyles = "tex" } })
 if is_executable("txr") then
     vim.list_extend(freqlangs, { "txr", "tl" })
@@ -348,6 +349,7 @@ bindkey("n", [[<Leader>c]], [[<Cmd>set cursorcolumn!<Cr>]], { desc = "Toggle cur
 bindkey("n", [[<Leader>h]], [[<Cmd>setlocal foldenable!<Cr>]], { desc = "Toggle folding (buffer-local)" })
 bindkey("n", [[<Leader>l]], [[<Cmd>set cursorline!<Cr>]], { desc = "Toggle cursorline" })
 bindkey("n", [[<Leader>m]], [[<Cmd>make!<Cr>]], { desc = "Run make! (doesn't jump to errorfile)" })
+-- FIXME: Wrap this one in a check for TSBufToggle existance.
 bindkey("n", [[<Leader>i]], [[<Cmd>TSBufToggle highlight|TSBufToggle indent|colorscheme mellow<Cr>]],
     { desc = "Toggle tree-sitter syntax highlighting" })
 -- Toggle line numbers for focused buffer.
@@ -460,13 +462,14 @@ local function pkconf_lsp()
 
     -- Requires pip install python-lsp-server (NOT python-language-server!).
     if is_executable('pylsp') then
-        vim.lsp.config('pylsp', {
+        lsp.enable('pylsp')
+        lsp.config.pylsp = {
             settings = {
                 -- Requires pip install ruff and pip install python-lsp-ruff.
                 pylsp = { plugins = { ruff = { format = { 'I' } } }
                 }
             }
-        })
+        }
     end
     -- https://github.com/latex-lsp/texlab
     if is_executable('texlab') then lsp.enable('texlab') end
@@ -482,7 +485,8 @@ local function pkconf_efmls() -- https://github.com/mattn/efm-langserver
             local shellcheck = load('efmls-configs.linters.shellcheck')
             if shellcheck then efm_languages.sh = { shellcheck } end
         end
-        lsp.efm = {
+        lsp.enable('efm')
+        lsp.config.efm = {
             setup = {
                 filetypes = vim.tbl_keys(efm_languages),
                 settings = {
@@ -551,7 +555,11 @@ end
 local function pkconf_leap() -- Better jumping and motions.
     -- TODO: Add repeat.vim optional dependency for leap.nvim?
     local leap = load("leap")
-    if leap ~= nil then leap.add_default_mappings() end
+    if leap ~= nil then
+        bindkey({ 'n', 'x', 'o' }, 's', '<Plug>(leap-forward)')
+        bindkey({ 'n', 'x', 'o' }, 'S', '<Plug>(leap-backward)')
+        bindkey('n', 'gs', '<Plug>(leap-from-window)')
+    end
 end
 
 local function pkconf_vimtex() -- LaTeX/VimTeX setup.
@@ -585,14 +593,16 @@ local function pkconf_zenmode() -- Distraction-free centered buffer.
     local zenmode = load("zen-mode")
     if zenmode ~= nil then
         zenmode.setup {
-            plugins = { options = { laststatus = 3 }, alacritty = { enabled = true, font = "+4" } },
+            plugins = { options = { laststatus = 3 }, alacritty = { enabled = true } },
             on_open = function()
                 opt.textwidth = 0
                 opt.wrap = true
+                opt.signcolumn = "no"
             end,
             on_close = function()
                 opt.wrap = false
                 opt.filetype = vim.o.filetype -- This should reset &textwidth.
+                opt.signcolumn = "yes"
             end
         }
     end
