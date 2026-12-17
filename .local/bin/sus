@@ -1,0 +1,14 @@
+#!/bin/sh
+# Suspend computer without blocking terminal when waking, but locking the screen with swaylock(1).
+# In a console-only session, use vlock(1) instead to lock console input.
+# Depends on zzz(1) from the runit-void package on Void Linux.
+# Copy this to /usr/local/bin/sus and give the user permission to execute it,
+# either with or without requiring password entry for sudo.
+# Change the wallpaper path as required.
+
+echo "Suspend to RAM in 3 seconds..."
+if [ -n "$WAYLAND_DISPLAY" ]; then
+    sleep 3 && swaylock -f -i "$HOME"/Pictures/wallpapers/jw_NGC1385.jpg && 2>/dev/null >/dev/null setsid -f sudo zzz
+else
+    sleep 3 && 2>/dev/null >/dev/null sudo zzz && vlock -a
+fi
