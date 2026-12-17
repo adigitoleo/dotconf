@@ -3,7 +3,8 @@
 Dotfiles, configs and scripts for the Linux habitat.
 I manage these files with the Git-based [yadm](https://yadm.io/) tool.
 
-I use both Void and Arch Linux as daily drivers on different machines.
+I use Void Linux on all my machines including Windows Subsystem for Linux.
+In the past I used Arch Linux for a while, for which I kept some notes and aliases.
 My preferred window manager is Sway (`x86_64` Wayland) and I don't own NVIDIA
 GPUs so don't expect any proprietary driver configurations or obsessive
 performance optimisations. My tenure in the terminal (`alacritty` with ~~`tmux`~~ `zellij`)
@@ -23,9 +24,4 @@ My <200 line .zshrc sets up asynchronous Git status indicators and is aware of
 remote login sessions, and my rather more unwieldy NeoVim configuration (900+
 lines of `.config/nvim/init.lua` not counting filetype specific features in
 `.config/nvim/after/`) provides comprehensive code linting, Git integration,
-and general IDE features (including floating terminals, without any plugin).
-
-For more about me,
-you can check [my website](https://adigitoleo.srht.site/about-me/),
-which lists any more substantial projects and
-might eventually host articles worth reading...
+and general IDE features (floating terminals come from my own plugin).
